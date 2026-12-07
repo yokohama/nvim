@@ -45,7 +45,14 @@ vim.keymap.set('n', 'gx', function()
   local url = vim.fn.expand('<cfile>')
   if url:match('%.onion') then
     -- .onionはKali側のTor Browserで開く（既存プロセスがあれば新規タブで開く）
-    vim.fn.jobstart({'tor-browser', '--allow-remote', '--new-tab', url}, {detach = true})
+    -- 旧: 単純起動（2回目にエラー）
+    --vim.fn.jobstart({'tor-browser', url}, {detach = true})
+    local is_running = vim.fn.system('pgrep -f tor-browser'):match('%d+')
+    if is_running then
+      vim.fn.jobstart({'tor-browser', '--allow-remote', '--new-tab', url}, {detach = true})
+    else
+      vim.fn.jobstart({'tor-browser', '--allow-remote', url}, {detach = true})
+    end
     vim.notify('Opening in Tor Browser: ' .. url, vim.log.levels.INFO)
   else
     -- デフォルトの挙動
