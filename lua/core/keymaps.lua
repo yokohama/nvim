@@ -40,22 +40,27 @@ vim.keymap.set('n', '<leader>m', function()
   vim.cmd('normal! G')
 end, { noremap = true, silent = true, desc = 'Open :messages in buffer' })
 
+local function open_in_tor(url)
+  local is_running = vim.fn.system('pgrep -f tor-browser'):match('%d+')
+  if is_running then
+    vim.fn.jobstart({'tor-browser', '--allow-remote', '--new-tab', url}, {detach = true})
+  else
+    vim.fn.jobstart({'tor-browser', '--allow-remote', url}, {detach = true})
+  end
+  vim.notify('Opening in Tor Browser: ' .. url, vim.log.levels.INFO)
+end
+
+-- ,tor: 任意のURLをTor Browser経由で開く
+vim.keymap.set('n', '<leader>tor', function()
+  open_in_tor(vim.fn.expand('<cfile>'))
+end, { noremap = true, silent = true, desc = 'Open URL in Tor Browser' })
+
 -- gx拡張: .onionはTor経由、それ以外はデフォルト
 vim.keymap.set('n', 'gx', function()
   local url = vim.fn.expand('<cfile>')
   if url:match('%.onion') then
-    -- .onionはKali側のTor Browserで開く（既存プロセスがあれば新規タブで開く）
-    -- 旧: 単純起動（2回目にエラー）
-    --vim.fn.jobstart({'tor-browser', url}, {detach = true})
-    local is_running = vim.fn.system('pgrep -f tor-browser'):match('%d+')
-    if is_running then
-      vim.fn.jobstart({'tor-browser', '--allow-remote', '--new-tab', url}, {detach = true})
-    else
-      vim.fn.jobstart({'tor-browser', '--allow-remote', url}, {detach = true})
-    end
-    vim.notify('Opening in Tor Browser: ' .. url, vim.log.levels.INFO)
+    open_in_tor(url)
   else
-    -- デフォルトの挙動
     vim.ui.open(url)
   end
 end, { noremap = true, silent = true, desc = 'Open URL (Tor for .onion)' })

@@ -3,7 +3,6 @@
 
 from typing import List, Optional
 
-
 class User:
     def __init__(self, name: str, age: int):
         self.name = name

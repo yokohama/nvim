@@ -18,7 +18,13 @@ return {
       -- 基本設定
       sort_by = "case_sensitive",
       view = {
-        width = 35,
+        width = function()
+          if vim.o.columns < 160 then
+            return 25
+          else
+            return 35
+          end
+        end,
       },
       renderer = {
         group_empty = true,

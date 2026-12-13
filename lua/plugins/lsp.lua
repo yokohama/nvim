@@ -168,8 +168,8 @@ return {
       })
 
       -- Hover/SignatureHelpのボーダー設定
-      vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
-      vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
+      vim.keymap.set('n', 'K', function() vim.lsp.buf.hover({ border = "rounded" }) end, { desc = 'LSP Hover' })
+      vim.keymap.set({'n', 'i'}, '<C-s>', function() vim.lsp.buf.signature_help({ border = "rounded" }) end, { desc = 'LSP Signature Help' })
     end
   },
   {
