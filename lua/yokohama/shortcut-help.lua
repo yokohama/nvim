@@ -1,4 +1,4 @@
--- Shortcut Help: mdcatでショートカットキーヘルプを表示
+-- Shortcut Help: mcatでショートカットキーヘルプを表示
 local M = {}
 
 local Terminal = require('toggleterm.terminal').Terminal
@@ -27,7 +27,7 @@ function M.open()
     help_term:shutdown()
   end
 
-  local cmd = string.format("mdcat -p '%s'", filepath)
+  local cmd = string.format("mcat --md-image all --paging always '%s'", filepath)
 
   help_term = Terminal:new({
     cmd = cmd,

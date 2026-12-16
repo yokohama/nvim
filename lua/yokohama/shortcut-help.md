@@ -6,12 +6,13 @@
 | `,n` | NvimTree toggle  |
 | `,h` | This help        |
 | `,gx` | Open url with Chrome when excute on url in text area. |
+| `,tor` | Open url with TorBrouser when excute on url in text area. |
 | `,m` | Nvim messages        |
 
 ## Tree
 | Key   | Description      |
 |-------|------------------|
-| `,gx` | Open url with Chrome when excute on PDF file name in tree. |
+| `,gx` | Open file with default application. |
 | `,np` | Copy file/directory path when excute on file name in tree. |
 | `,mmd` | mmdをフロートで開きプレビュー |
 | `,iv` | windowsのクリップボード画像をホルダにファイル保存 |
