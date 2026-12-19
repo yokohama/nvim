@@ -153,10 +153,14 @@ local function show_markdown()
   vim.cmd('normal! gg')
 end
 
-local function focus_input()
+local function focus_input(insert)
   if input_popup and input_popup.winid and vim.api.nvim_win_is_valid(input_popup.winid) then
     vim.api.nvim_set_current_win(input_popup.winid)
-    vim.cmd('startinsert!')
+    if insert then
+      vim.cmd('startinsert!')
+    else
+      vim.cmd('stopinsert')
+    end
   end
 end
 
@@ -164,6 +168,13 @@ local function focus_result()
   vim.cmd('stopinsert')
   if result_popup and result_popup.winid and vim.api.nvim_win_is_valid(result_popup.winid) then
     vim.api.nvim_set_current_win(result_popup.winid)
+  end
+end
+
+local function focus_tab()
+  vim.cmd('stopinsert')
+  if tab_popup and tab_popup.winid and vim.api.nvim_win_is_valid(tab_popup.winid) then
+    vim.api.nvim_set_current_win(tab_popup.winid)
   end
 end
 
@@ -176,6 +187,8 @@ local function auto_search_if_needed()
   local tab_name = tabs[current_tab]
   if tab_name ~= 'query' then
     run_search('', true)
+  else
+    set_result_lines({ '  検索キーワードを入力してください' })
   end
 end
 
@@ -197,24 +210,23 @@ local function setup_keymaps()
   tab_popup:map('n', 'h', cycle_tab_backward)
 
   -- Tab: タブエリアにフォーカス
-  local function focus_tab()
-    vim.cmd('stopinsert')
-    if tab_popup and tab_popup.winid and vim.api.nvim_win_is_valid(tab_popup.winid) then
-      vim.api.nvim_set_current_win(tab_popup.winid)
-    end
-  end
   input_popup:map('i', '<Tab>', focus_tab)
   input_popup:map('n', '<Tab>', focus_tab)
   result_popup:map('n', '<Tab>', focus_tab)
+
+  -- j/k: エリア間の上下移動
+  tab_popup:map('n', 'j', focus_input)
+  input_popup:map('n', 'j', focus_result)
+  input_popup:map('n', 'k', focus_tab)
 
   -- Enter
   tab_popup:map('n', '<CR>', focus_input)
   input_popup:map('i', '<CR>', function() run_search(get_input_query()) end)
   result_popup:map('n', '<CR>', show_detail)
 
-  -- i: 入力エリアにフォーカス
-  tab_popup:map('n', 'i', focus_input)
-  result_popup:map('n', 'i', focus_input)
+  -- i: 入力エリアにフォーカス（インサートモード）
+  tab_popup:map('n', 'i', function() focus_input(true) end)
+  result_popup:map('n', 'i', function() focus_input(true) end)
 
   -- o: MD表示
   result_popup:map('n', 'o', show_markdown)
@@ -226,7 +238,14 @@ local function setup_keymaps()
 
   -- 結果エリア移動キー
   result_popup:map('n', 'j', 'j', { noremap = true })
-  result_popup:map('n', 'k', 'k', { noremap = true })
+  result_popup:map('n', 'k', function()
+    local row = vim.api.nvim_win_get_cursor(0)[1]
+    if row == 1 then
+      focus_input()
+    else
+      vim.cmd('normal! k')
+    end
+  end)
   result_popup:map('n', 'G', 'G', { noremap = true })
   result_popup:map('n', 'gg', 'gg', { noremap = true })
 
