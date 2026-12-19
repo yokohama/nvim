@@ -41,6 +41,7 @@ require("yokohama.pentest-memo").setup()
 require("yokohama.shortcut-help").setup()
 require("yokohama.md").setup()
 require("yokohama.mmdview").setup()
+require("yokohama.ors").setup()
 
 -- アクティブ/非アクティブ window 背景色制御
 local function set_window_background()

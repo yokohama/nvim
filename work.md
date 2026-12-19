@@ -43,3 +43,4 @@ https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion
 - Neovim再起動後、全パーサーが正常にコンパイルされることを確認
 
 ### 状態: 完了
+
