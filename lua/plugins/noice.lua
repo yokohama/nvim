@@ -116,6 +116,10 @@ return {
         view = "cmdline_popup",
         relative = "editor",
       },
+      -- splitビューの高さカスタマイズ
+      split = {
+        size = "50%",
+      },
       -- コマンドラインポップアップのカスタマイズ
       cmdline_popup = {
         position = {
@@ -167,6 +171,19 @@ return {
           find = "No information available",
         },
         opts = { skip = true },
+      },
+      -- シェルコマンド出力を表示（noice.nvim本体の未対応を補う回避策）
+      {
+        filter = { event = "msg_show", kind = "shell_out" },
+        view = "split",
+      },
+      {
+        filter = { event = "msg_show", kind = "shell_cmd" },
+        view = "split",
+      },
+      {
+        filter = { event = "msg_show", kind = "shell_err" },
+        view = "split",
       },
     },
   },

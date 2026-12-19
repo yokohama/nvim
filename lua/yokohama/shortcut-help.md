@@ -16,6 +16,7 @@
 | `,np` | Copy file/directory path when excute on file name in tree. |
 | `,mmd` | mmdをフロートで開きプレビュー |
 | `,iv` | windowsのクリップボード画像をホルダにファイル保存 |
+| `,o` | Open editor Claude terminal area. `:q` dose not work. you can quit with `q`.        |
 | `a`   | ファイル作成 |
 | `a`   | `hoge/` 等末尾に `/` をつけるとフォルダ作成 |
 | `c`   | ファイルをコピー。`p`でファイル複製 |

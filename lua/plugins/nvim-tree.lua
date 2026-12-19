@@ -149,6 +149,51 @@ return {
           vim.notify("Saved: " .. filename, vim.log.levels.INFO)
         end, { buffer = bufnr, desc = "Paste clipboard image to folder" })
 
+        -- ,o: Claudeエリアでファイルを開く（バッファ差し替え、q/Escで戻す）
+        vim.keymap.set('n', ',o', function()
+          local node = api.tree.get_node_under_cursor()
+          if not node or not node.absolute_path or vim.fn.isdirectory(node.absolute_path) == 1 then
+            return
+          end
+
+          local claude_win = nil
+          local claude_buf = nil
+          for _, win in ipairs(vim.api.nvim_list_wins()) do
+            local buf = vim.api.nvim_win_get_buf(win)
+            if vim.b[buf].claude_terminal then
+              claude_win = win
+              claude_buf = buf
+              break
+            end
+          end
+
+          if not claude_win then
+            vim.notify("Claude terminal が見つかりません（:D で起動してください）", vim.log.levels.WARN)
+            return
+          end
+
+          vim.bo[claude_buf].bufhidden = 'hide'
+
+          local file_buf = vim.fn.bufadd(node.absolute_path)
+          vim.fn.bufload(file_buf)
+
+          vim.api.nvim_win_set_buf(claude_win, file_buf)
+          vim.api.nvim_set_current_win(claude_win)
+
+          local function restore()
+            if vim.api.nvim_win_is_valid(claude_win) and vim.api.nvim_buf_is_valid(claude_buf) then
+              vim.api.nvim_win_set_buf(claude_win, claude_buf)
+            end
+          end
+
+          vim.api.nvim_buf_set_keymap(file_buf, 'n', 'q', '', {
+            noremap = true, silent = true, callback = restore,
+          })
+          vim.api.nvim_buf_set_keymap(file_buf, 'n', '<Esc>', '', {
+            noremap = true, silent = true, callback = restore,
+          })
+        end, { buffer = bufnr, desc = "Open file in Claude area" })
+
         -- ,gx: ファイルをChromeで開く、フォルダはExplorerで開く（WSL2用）
         vim.keymap.set('n', ',gx', function()
           local node = api.tree.get_node_under_cursor()
