@@ -90,7 +90,7 @@ vim.api.nvim_create_user_command('D', function()
     vim.api.nvim_set_option_value('scrollback', 2000, { buf = buf })
 
     -- Claude用カラー設定
-    vim.api.nvim_set_hl(0, 'ClaudeTermNormal', { fg = '#D97757' })
+    vim.api.nvim_set_hl(0, 'ClaudeTermNormal', { fg = '#F5D5C8' })
     local win = vim.api.nvim_get_current_win()
     vim.api.nvim_win_set_option(win, 'winhighlight', 'Normal:ClaudeTermNormal')
 
