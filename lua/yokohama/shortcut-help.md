@@ -8,6 +8,7 @@
 | `,gx` | Open url with Chrome when excute on url in text area. |
 | `,tor` | Open url with TorBrouser when excute on url in text area. |
 | `,m` | Nvim messages        |
+| `,tx` | ビジュアルモードで選択したテキスト上で実行すると翻訳  |
 
 ## Tree
 | Key   | Description      |
